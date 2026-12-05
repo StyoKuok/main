@@ -89,6 +89,11 @@ I am drawn to difficult, open-ended problems where progress requires finding a u
 <div><div class="tagline">Mobile robotics · planning</div><h3>TurtleBot Autonomous Navigation with a Custom RRT* Planner</h3><p>A ROS navigation stack that compares Nav2 planning with a custom RRT* global planner using goal-biased sampling, KD-tree collision queries, obstacle inflation, rewiring, and path publication for real-robot execution.</p><div class="entry-links"><a href="{{ '/projects/turtlebot-navigation/' | relative_url }}">Details</a><a href="{{ '/assets/pdf/TurtleBot_Public_Technical_Brief.pdf' | relative_url }}">Technical brief</a></div></div>
 </div>
 
+<div class="home-entry">
+<a href="{{ '/projects/action-recoverability/' | relative_url }}"><img src="{{ '/assets/img/projects/action-recoverability-teaser.png' | relative_url }}" alt="Candidate coverage, evidence identifiability, and decision sufficiency in tool-using agents" style="object-fit:contain;background:#fff"></a>
+<div><div class="tagline">Tool-using agents · planning under uncertainty</div><h3>Search, Probe, or Commit? Action Recoverability in Stateful Tool Agents</h3><p>When new evidence reveals the correct action, an agent's plan may already exclude it. Paired replays isolate when retaining candidates, binding open parameters, generating a new proposal, or repairing tool dependencies can recover a successful execution within budget.</p><div class="entry-links"><a href="{{ '/projects/action-recoverability/' | relative_url }}">Details</a><a href="https://styokuok.github.io/action-recoverability/">Project page</a></div></div>
+</div>
+
 ## <span id="education">Education & research visits</span>
 
 <div class="institution-list">
