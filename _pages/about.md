@@ -47,7 +47,7 @@ I am drawn to difficult, open-ended problems where progress requires finding a u
 
 <div class="home-entry">
 <img src="{{ '/assets/media/projects/tase.gif' | relative_url }}" alt="Magnetic microrobot navigation demo">
-<div><div class="tagline">Embodied AI · meta-reinforcement learning</div><h3>Spatio-Temporal Transformer Meta-RL for Robust Magnetic Microrobot Navigation in Cluttered Environments</h3><p><strong>Fanghao Wang*</strong>, <strong>Zhenghe Guo*</strong>, <strong>Yihao Hu*</strong>, et al. · Submitted</p><p>Context-aware Meta-RL for robust autonomous navigation of magnetic microrobots in cluttered environments, using spatio-temporal observations to adapt control under changing physical context and partial observability.</p><div class="entry-links"><a href="{{ '/publications/#embodied' | relative_url }}">Abstract</a></div></div>
+<div><div class="tagline">Embodied AI · meta-reinforcement learning</div><h3>Spatio-Temporal Transformer Meta-RL for Robust Magnetic Microrobot Navigation in Cluttered Environments</h3><p><strong>Fanghao Wang*</strong>, <strong>Zhenghe Guo*</strong>, <strong>Yihao Hu*</strong>, et al. · Submitted</p><p>Context-aware Meta-RL for robust autonomous navigation of magnetic microrobots in cluttered environments, using spatio-temporal observations to adapt control under changing physical context and partial observability.</p><div class="entry-links"><a href="https://styokuok.github.io/Mag_Act/">Interactive Demo</a></div></div>
 </div>
 
 <div class="home-entry">
