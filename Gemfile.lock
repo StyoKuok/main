@@ -8,8 +8,8 @@ GIT
 
 GIT
   remote: https://github.com/StyoKuok/al-analytics.git
-  revision: f19d1afc8f787a31929ee17bd8bc3f2659274114
-  ref: f19d1afc8f787a31929ee17bd8bc3f2659274114
+  revision: 2a31af0057a4443bf83291cd4def366d047c3ad3
+  ref: 2a31af0057a4443bf83291cd4def366d047c3ad3
   specs:
     al_analytics (1.0.2)
       jekyll (>= 3.9, < 5.0)
