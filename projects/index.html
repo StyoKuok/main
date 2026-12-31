@@ -73,7 +73,72 @@
   window.alFolio = {
     compatBootstrap: false
   };
-</script> <script src="/main/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/main/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/main/assets/al_math/js/mathjax-setup.js"></script> <script src="/main/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/main/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/main/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/main/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/main/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cloud.umami.is/script.js" data-website-id="37676d90-adee-445f-adc3-682aaab9ea27"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/main/assets/al_img_tools/js/zoom.js"></script> <script defer src="/main/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+</script> <script src="/main/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/main/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/main/assets/al_math/js/mathjax-setup.js"></script> <script src="/main/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/main/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/main/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/main/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/main/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cloud.umami.is/script.js" data-website-id="37676d90-adee-445f-adc3-682aaab9ea27"></script> <script>
+(() => {
+  if (window.__umamiDocumentEvents) return;
+  window.__umamiDocumentEvents = true;
+
+  function describe(anchor) {
+    const href = anchor.getAttribute("href");
+    if (!href || href.startsWith("#")) return null;
+
+    let url;
+    try {
+      url = new URL(href, document.baseURI);
+    } catch {
+      return null;
+    }
+    if (!/^https?:$/.test(url.protocol)) return null;
+
+    const path = url.pathname.toLowerCase();
+    const host = url.hostname.toLowerCase();
+    let type;
+    const extension = path.match(/\.(pdf|docx?|pptx?|xlsx?|csv|txt|tex|bib|zip)$/);
+    if (extension) type = extension[1];
+    else if (/(^|\.)arxiv\.org$/.test(host) && /^\/(abs|pdf|html)\//.test(path)) type = "arxiv";
+    else if (/^(dx\.)?doi\.org$/.test(host)) type = "doi";
+    else if (/(^|\.)zenodo\.org$/.test(host) && /^\/records?\//.test(path)) type = "zenodo";
+    else if (/\/(reports?|papers?|docs?)(\/|$)/.test(path)) type = "report";
+    else return null;
+
+    let file = url.pathname.split("/").filter(Boolean).pop() || "";
+    try {
+      file = decodeURIComponent(file);
+    } catch {
+      // Keep the original path segment if it contains a malformed escape.
+    }
+    const title = (anchor.getAttribute("aria-label") || anchor.textContent || file).replace(/\s+/g, " ").trim().slice(0, 180);
+
+    return {
+      page: window.location.pathname,
+      url: url.href.slice(0, 500),
+      title,
+      file: file.slice(0, 180),
+      type,
+    };
+  }
+
+  function trackDocument(event) {
+    if ((event.type === "click" && event.button !== 0) || (event.type === "auxclick" && event.button !== 1)) return;
+    const element = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const anchor = element?.closest("a[href]");
+    if (!anchor || anchor.closest("[data-umami-event]")) return;
+    const data = describe(anchor);
+    if (!data || typeof window.umami?.track !== "function") return;
+
+    try {
+      const pending = window.umami.track("Document click", data);
+      if (pending && typeof pending.catch === "function") pending.catch(() => {});
+    } catch {
+      // Analytics must never interrupt opening a document.
+    }
+  }
+
+  document.addEventListener("click", trackDocument, true);
+  document.addEventListener("auxclick", trackDocument, true);
+})();
+
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/main/assets/al_img_tools/js/zoom.js"></script> <script defer src="/main/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
     addBackToTop();
   </script> <script type="module" src="/main/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/main/assets/al_search/js/search-setup.js"></script> <script>
 // get the ninja-keys element
